@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Meriem 🌸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;600&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --rose: #ffafbd;
+            --deep-rose: #ff3b6c;
+            --glass: rgba(255, 255, 255, 0.18);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            height: 100vh;
+            background: #0f0c29;
+            background: linear-gradient(to bottom, #1a1a2e, #16213e, #0f3460);
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        #canvas {
+            position: absolute;
+            top: 0; left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* --- THE CAT ARMY --- */
+        #cat-layer {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 2; /* Behind the card */
+            pointer-events: none;
+        }
+
+        .silly-cat {
+            position: absolute;
+            bottom: -200px;
+            animation: catFloatUp 8s linear forwards; /* Faster float */
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+            z-index: 2;
+        }
+
+        @keyframes catFloatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(0.5); opacity: 0; }
+            10% { opacity: 1; transform: translateY(-10vh) rotate(10deg) scale(1); }
+            90% { opacity: 1; }
+            100% { transform: translateY(-130vh) rotate(720deg) scale(1.2); opacity: 0; }
+        }
+
+        /* --- MAGIC HEART LOADER --- */
+        #loader {
+            position: absolute;
+            z-index: 100;
+            text-align: center;
+            transition: all 0.8s ease;
+        }
+
+        .magic-heart {
+            font-size: 90px;
+            cursor: pointer;
+            filter: drop-shadow(0 0 25px var(--deep-rose));
+            animation: beat 1s infinite;
+            user-select: none;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .instruction {
+            margin-top: 25px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--rose);
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        /* --- THE MAIN CARD --- */
+        #main-content {
+            opacity: 0;
+            transform: scale(0.5) rotate(-5deg);
+            transition: all 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 50; 
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+            pointer-events: none;
+        }
+
+        #main-content.active {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+            pointer-events: all;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 40px;
+            padding: 50px 25px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            color: var(--rose);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.2rem;
+            color: white;
+            text-shadow: 0 0 20px var(--deep-rose);
+            margin-bottom: 20px;
+        }
+
+        .message {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-weight: 300;
+            color: #fff;
+        }
+
+        .decoration {
+            font-size: 2.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .float-icon { animation: floating 3s ease-in-out infinite; }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+    <div id="cat-layer"></div>
+
+    <div id="loader">
+        <div class="magic-heart" onclick="bloom()">💖</div>
+        <div class="instruction">For Meriem...</div>
+    </div>
+
+    <div id="main-content">
+        <div class="glass-card">
+            <div class="decoration">
+                <span class="float-icon">🐱</span>
+                <span class="float-icon">✨</span>
+                <span class="float-icon">🐱</span>
+            </div>
+            <h1>Happy Birthday</h1>
+            <div class="name">Meriem</div>
+            <p class="message">
+                To the most amazing person, <br>
+                May your day be filled with the same <br>
+                <b>beauty and light</b> you bring <br>
+                to everyone around you.
+            </p>
+            <div style="font-size: 1.5rem;">🌸 ❤️ 🎂</div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, particles = [], mouseParticles = [], active = false;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // --- CAT ARMY CONFIG ---
+        const catImages = [
+            'https://freepngimg.com/thumb/cat/2-2-cat-png-6.png', 
+            'https://freepngimg.com/thumb/cat/22193-3-adorable-cat.png',
+            'https://www.pngall.com/wp-content/uploads/2016/03/Cat-PNG-6.png',
+            'https://www.pngall.com/wp-content/uploads/2016/03/Cat-PNG-1.png'
+        ];
+
+        function spawnCats() {
+            const layer = document.getElementById('cat-layer');
+            // Spawn rate: Every 500ms (Very fast!)
+            setInterval(() => {
+                if (!active) return;
+                const img = document.createElement('img');
+                img.src = catImages[Math.floor(Math.random() * catImages.length)];
+                img.classList.add('silly-cat');
+                
+                const size = Math.random() * 120 + 80; 
+                img.style.width = `${size}px`;
+                img.style.left = `${Math.random() * 90}%`;
+                
+                layer.appendChild(img);
+                setTimeout(() => img.remove(), 8000);
+            }, 500); 
+        }
+
+        // --- HEART/FLOWER PARTICLES ---
+        class Petal {
+            constructor(x, y, isExplosion = false) {
+                this.x = x || Math.random() * width;
+                this.y = y || (isExplosion ? height / 2 : -20);
+                this.size = Math.random() * 15 + 5;
+                this.speedX = isExplosion ? (Math.random() - 0.5) * 20 : (Math.random() - 0.5) * 3;
+                this.speedY = isExplosion ? (Math.random() - 0.5) * 20 : Math.random() * 2 + 1;
+                this.color = `hsl(${Math.random() * 60 + 310}, 100%, 75%)`;
+                this.angle = Math.random() * 360;
+                this.alpha = 1;
+                this.isExplosion = isExplosion;
+            }
+            update() {
+                this.x += this.speedX; this.y += this.speedY;
+                if (this.isExplosion) this.alpha -= 0.012;
+                if (this.y > height && !this.isExplosion) this.y = -20;
+            }
+            draw() {
+                ctx.save(); ctx.translate(this.x, this.y); ctx.rotate(this.angle * Math.PI/180);
+                ctx.globalAlpha = this.alpha; ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.moveTo(0,0); ctx.bezierCurveTo(-this.size, -this.size, -this.size*1.5, this.size/2, 0, this.size);
+                ctx.bezierCurveTo(this.size*1.5, this.size/2, this.size, -this.size, 0, 0);
+                ctx.fill(); ctx.restore();
+            }
+        }
+
+        // --- TOUCH TRAIL ---
+        class Star {
+            constructor(x, y) {
+                this.x = x; this.y = y;
+                this.size = Math.random() * 6 + 2;
+                this.alpha = 1;
+                this.color = `hsl(${Math.random() * 360}, 100%, 80%)`;
+            }
+            update() { this.alpha -= 0.03; }
+            draw() {
+                ctx.globalAlpha = this.alpha; ctx.fillStyle = this.color;
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI*2); ctx.fill();
+            }
+        }
+
+        function bloom() {
+            if (active) return; active = true;
+            document.getElementById('loader').style.opacity = '0';
+            setTimeout(() => document.getElementById('loader').style.display = 'none', 800);
+            
+            for (let i = 0; i < 150; i++) particles.push(new Petal(width/2, height/2, true));
+            setTimeout(() => document.getElementById('main-content').classList.add('active'), 200);
+            
+            spawnCats(); // Start the cat army!
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            for(let i=0; i<3; i++) mouseParticles.push(new Star(e.clientX, e.clientY));
+        });
+        window.addEventListener('touchmove', (e) => {
+            for(let i=0; i<3; i++) mouseParticles.push(new Star(e.touches[0].clientX, e.touches[0].clientY));
+        });
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach((p, i) => { p.update(); p.draw(); if(p.alpha <= 0) particles.splice(i, 1); });
+            mouseParticles.forEach((s, i) => { s.update(); s.draw(); if(s.alpha <= 0) mouseParticles.splice(i, 1); });
+            requestAnimationFrame(animate);
+        }
+
+        for (let i = 0; i < 40; i++) particles.push(new Petal());
+        animate();
+    </script>
+</body>
+</html>
